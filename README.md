@@ -5,27 +5,31 @@ Demographic change, including migration, has important implications for the plan
 
 ## Methodology
 
-The project implements a reproducible forecasting pipeline that retrieves and preprocesses monthly immigration and macroeconomic data for six EU countries. Preprocessing includes accounting for economic indicator publication delays and splitting observations chronologically into training and testing datasets. Three forecasting approaches are compared: an autoregressive baseline (AutoREG) using historical immigration observations, an autoregressive model with Fourier seasonality (AR-X), and a Random Forest regression model. The latter two models support country-specific economic predictors selected through forward feature selection based on validation performance.
+The project implements a reproducible forecasting pipeline that retrieves and preprocesses monthly immigration and macroeconomic data for six EU countries. The dataset is assembled through a separate [data-building repository](https://github.com/ben-mikus/nl-immigration-data). Preprocessing includes accounting for economic indicator publication delays and splitting observations chronologically into training and testing datasets. 
 
-Forecasting accuracy is evaluated at 1-, 3-, and 6-month horizons using chronological walk-forward evaluation, in which models incorporate newly available observations without refitting their parameters. Performance is measured using Mean Absolute Error (MAE) and Weighted Absolute Percentage Error (WAPE), allowing comparisons across models, forecasting horizons, and countries. The analysis additionally investigates whether macroeconomic indicators improve predictive accuracy and how forecasting performance relates to Dutch economic conditions. For further details, refer to [reports/](reports/) for the literature
-review, methodology, and technical report.
+Three forecasting approaches are compared: an autoregressive baseline (AutoREG) using historical immigration observations, an autoregressive model with Fourier seasonality (AR-X), and a Random Forest regression model. The latter two models support country-specific economic predictors selected through forward feature selection based on validation performance.
+
+Forecasting accuracy is evaluated at 1-, 3-, and 6-month horizons using chronological walk-forward evaluation, in which models incorporate newly available observations without refitting their parameters. Performance is measured using Mean Absolute Error (MAE) and Weighted Absolute Percentage Error (WAPE), allowing comparisons across models, forecasting horizons, and countries. 
+
+The analysis additionally investigates whether macroeconomic indicators improve predictive accuracy and how forecasting performance relates to Dutch economic conditions. For further details on the Methodology and overarching research, refer to the files in the [reports/](./reports/) directory.
 
 ## Project Status
 
-The principal forecasting pipeline has been implemented, including:
+The forecasting pipeline and associated academic reporting have been completed. The implemented functionality includes:
+
 - Data retrieval and preprocessing.
-- Publication-lag adjustments and economic feature engineering.
+- Economic publication-lag adjustments and immigration publication-delay handling.
 - Chronological training and testing splits.
-- Training of all three forecasting models.
-- Optional forward selection of economic predictors.
-- Walk-forward forecasting without repeated model fitting.
-- Calculation of MAE and WAPE.
-- Country-specific forecast visualization and evaluation outputs.
-The pipeline supports the six countries included in the study, with country selection and model specifications controlled through src/config.py.
+- Country- and model-specific forward selection of economic predictors.
+- Training and storage of all three forecasting models.
+- Recursive walk-forward forecasting without repeated model fitting.
+- Calculation of MAE, WAPE, and forecast counts.
+- Country-specific forecast visualizations and a combined WAPE summary.
+- Supplementary analysis of forecasting performance across Dutch business-cycle conditions and the predictive contribution of economic indicators.
 
-The repository also contains academic documentation, including the literature review, methodology overview, ELSA report, and technical report.
+The pipeline supports the six countries included in the study, with country selection, candidate economic predictors, forecasting horizons, and model specifications controlled through `src/config.py`.
 
-Automated testing and the Streamlit deployment interface remain incomplete. The current deployment module is a placeholder rather than a functional forecasting application.
+The repository also contains the exploratory and supplementary analysis notebook, pipeline flowchart, dataset documentation, literature review, methodology overview, ELSA report, and technical report.
 
 ## Repository Structure
 
