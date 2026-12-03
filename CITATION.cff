@@ -1,11 +1,10 @@
-# How to cite this work. Replace the placeholders with yours.
-# Format reference: https://citation-file-format.github.io
+
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: ""
+title: "Forecasting Intra-EU Migration to the Netherlands [Reproducible Pipeline]"
 authors:
-  - family-names: ""
-    given-names: ""
+  - family-names: "Mikus"
+    given-names: "Ben"
 version: "0.1.0"
-date-released: 2026-10-12
+date-released: 2026-12-3
 license: GPL-3.0
